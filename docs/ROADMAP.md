@@ -14,14 +14,15 @@ Bereits im Repository:
 
 Deine Aufgaben, in dieser Reihenfolge:
 
-1. [ ] **Git einrichten:** `git init`, erster Commit, Repository auf GitHub anlegen, pushen
-2. [ ] **Lint beim ersten Mal:** `ruff check --fix .` und `ruff format .`, Ergebnis committen
-3. [ ] **Alles einmal laufen lassen:** `docker compose up --build`, in `/docs` ausprobieren, Logs lesen
+1. [x] **Git einrichten:** `git init`, erster Commit, Repository auf GitHub anlegen, pushen
+2. [x] **Lint beim ersten Mal:** `ruff check --fix .` und `ruff format .`, Ergebnis committen
+3. [x] **Alles einmal laufen lassen:** `docker compose up --build`, in `/docs` ausprobieren, Logs lesen
 4. [ ] **Code lesen:** Warum `ON CONFLICT DO NOTHING`? Warum SQL nur in `storage.py`? Warum ein eigener Parser?
 5. [ ] **Erste eigene Funktion** (Branch `feature/latest-endpoint`): `GET /aircraft/{icao24}/latest` mit Test, danach Pull Request an dich selbst
 6. [ ] **Fehlerfall testen:** Was passiert bei HTTP 429 oder ungültigem JSON? Schreibe einen Test für `run_forever` oder `run_once` mit einem Fake-Client
 7. [ ] **Alembic** statt `create_all` für Schema-Änderungen einführen
 8. [ ] **Einfache Absicherung:** API-Key per Header für die Endpunkte
+- [ ] 10 bis 15 Stellenanzeigen aus Tübingen lesen und notieren, welche Themen auftauchen (Login, Hintergrundjobs, Caching, Logging, Cloud, Docker, CI). Danach die Tiefe der Meilensteine 1 und 4 anpassen.
 
 ## Meilenstein 2: Datenaufbereitung und Zustandsschätzung (Wochen 4 bis 6)
 
