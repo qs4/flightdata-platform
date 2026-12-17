@@ -9,6 +9,8 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
+from tests.conftest import session
+
 from .geo import BoundingBox
 from .models import StateVector
 from .opensky_parser import StateRecord
@@ -99,3 +101,21 @@ def track(
     rows = list(session.scalars(statement))
     rows.reverse()
     return rows
+
+
+def latest_position(
+    session: Session,
+    icao24: str,
+) -> StateVector:
+
+    newest_time = (
+        select(func.max(StateVector.time_position).label("max_time"))
+        .where(StateVector.icao24 == icao24.lower())
+        .scalar_subquery()
+    )
+
+    statement = select(StateVector).where(
+        StateVector.icao24 == icao24.lower(),
+        StateVector.time_position == newest_time,
+    )
+    return session.scalars(statement).first() 
