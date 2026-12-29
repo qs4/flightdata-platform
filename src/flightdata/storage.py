@@ -104,10 +104,10 @@ def track(
 def latest_position(
     session: Session,
     icao24: str,
-) -> StateVector:
+) -> StateVector | None:
 
     newest_time = (
-        select(func.max(StateVector.time_position).label("max_time"))
+        select(func.max(StateVector.time_position))
         .where(StateVector.icao24 == icao24.lower())
         .scalar_subquery()
     )
