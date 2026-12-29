@@ -96,11 +96,12 @@ def test_track_accepts_naive_since_timestamp(client, session, make_record):
 
 def test_latest_position_returns_aircraft(client, session, make_record):
     now = datetime.now(UTC).replace(microsecond=0)
-    records = [make_record(time_position=now - timedelta(minutes=m),latitude=100*m) for m in ( 1, 0)]
+    records = [
+        make_record(time_position=now - timedelta(minutes=m), latitude=100 * m) for m in (1, 0)
+    ]
     for r in records:
-            print(r.icao24, r.time_position, r.latitude)
+        print(r.icao24, r.time_position, r.latitude)
     store_states(session, records)
-   
 
     response = client.get("/aircraft/3c6444/latest_position")
     response_json = response.json()

@@ -1,13 +1,10 @@
 """API endpoints. Routes only validate input and delegate to `storage`."""
 
 from datetime import UTC, datetime, timedelta
-from turtle import position
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy.orm import Session
-
-from tests.conftest import session
 
 from .. import storage
 from ..db import get_session
@@ -77,16 +74,14 @@ def aircraft_track(
     if not points:
         raise HTTPException(status_code=404, detail="No positions found for this aircraft")
     return points
-list
+
 
 @router.get("/aircraft/{icao24}/latest_position", response_model=StateVectorOut)
 def aircraft_latest_position(
-        icao24: Annotated[str, Path(pattern=r"^[0-9a-fA-F]{6}$", description="6 hex characters")],
-        session: SessionDep,
-
+    icao24: Annotated[str, Path(pattern=r"^[0-9a-fA-F]{6}$", description="6 hex characters")],
+    session: SessionDep,
 ):
-   position = storage.latest_position(session, icao24)
-   print([(position.icao24, position.time_position, position.latitude) ])
- 
+    position = storage.latest_position(session, icao24)
+    print([(position.icao24, position.time_position, position.latitude)])
 
-   return position
+    return position

@@ -9,8 +9,6 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
-from tests.conftest import session
-
 from .geo import BoundingBox
 from .models import StateVector
 from .opensky_parser import StateRecord
@@ -118,4 +116,4 @@ def latest_position(
         StateVector.icao24 == icao24.lower(),
         StateVector.time_position == newest_time,
     )
-    return session.scalars(statement).first() 
+    return session.scalars(statement).first()
