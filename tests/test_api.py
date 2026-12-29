@@ -113,5 +113,8 @@ def test_latest_position_returns_aircraft(client, session, make_record):
 
 def test_latest_position_for_unknown_aircraft_is_404(client):
     response = client.get("/aircraft/3c6444/latest_position")
+    response_json = response.json()
 
     assert response.status_code == 404
+    assert response_json["detail"] == "No positions found for this aircraft"
+
