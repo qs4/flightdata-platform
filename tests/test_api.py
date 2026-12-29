@@ -109,3 +109,9 @@ def test_latest_position_returns_aircraft(client, session, make_record):
     assert response.status_code == 200
     assert response_json["icao24"] == "3c6444"
     assert response_json["latitude"] == 0.0
+
+
+def test_latest_position_for_unknown_aircraft_is_404(client):
+    response = client.get("/aircraft/3c6444/latest_position")
+
+    assert response.status_code == 404

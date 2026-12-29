@@ -82,6 +82,9 @@ def aircraft_latest_position(
     session: SessionDep,
 ):
     position = storage.latest_position(session, icao24)
-    print([(position.icao24, position.time_position, position.latitude)])
 
+    if not position:
+        raise HTTPException(status_code=404, detail="No positions found for this aircraft")
+    else:
+        print([(position.icao24, position.time_position, position.latitude)])
     return position
