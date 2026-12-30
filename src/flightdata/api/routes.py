@@ -74,3 +74,17 @@ def aircraft_track(
     if not points:
         raise HTTPException(status_code=404, detail="No positions found for this aircraft")
     return points
+
+
+@router.get("/aircraft/{icao24}/latest_position", response_model=StateVectorOut)
+def aircraft_latest_position(
+    icao24: Annotated[str, Path(pattern=r"^[0-9a-fA-F]{6}$", description="6 hex characters")],
+    session: SessionDep,
+):
+    position = storage.latest_position(session, icao24)
+
+    if not position:
+        raise HTTPException(status_code=404, detail="No positions found for this aircraft")
+    else:
+        print([(position.icao24, position.time_position, position.latitude)])
+    return position

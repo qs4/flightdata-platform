@@ -99,3 +99,21 @@ def track(
     rows = list(session.scalars(statement))
     rows.reverse()
     return rows
+
+
+def latest_position(
+    session: Session,
+    icao24: str,
+) -> StateVector | None:
+
+    newest_time = (
+        select(func.max(StateVector.time_position))
+        .where(StateVector.icao24 == icao24.lower())
+        .scalar_subquery()
+    )
+
+    statement = select(StateVector).where(
+        StateVector.icao24 == icao24.lower(),
+        StateVector.time_position == newest_time,
+    )
+    return session.scalars(statement).first()

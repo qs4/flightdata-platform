@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 
 from flightdata.geo import BoundingBox
 from flightdata.models import StateVector
-from flightdata.storage import latest_states, store_states, track
+from flightdata.storage import latest_position, latest_states, store_states, track
 
 
 def count_rows(session) -> int:
@@ -111,3 +111,22 @@ def test_track_since_filters_older_points(session, make_record):
     points = track(session, "3c6444", since=now - timedelta(minutes=5), limit=100)
 
     assert len(points) == 1
+
+
+def test_latest_position_returns_newest_point_of_requested_aircraft(session, make_record):
+    now = datetime.now(UTC).replace(microsecond=0)
+    store_states(
+        session,
+        [
+            make_record(icao24="aaaaaa", time_position=now, latitude=50.0),
+            make_record(icao24="bbbbbb", time_position=now - timedelta(minutes=30), latitude=51.0),
+            make_record(icao24="bbbbbb", time_position=now - timedelta(minutes=31), latitude=50.0),
+        ],
+    )
+    position = latest_position(session, "bbbbbb")
+    print([(position.icao24, position.time_position, position.latitude)])
+
+    assert position.icao24 == "bbbbbb"
+    assert position.time_position == now - timedelta(minutes=30)
+
+    print([(position.icao24, position.time_position, position.latitude)])

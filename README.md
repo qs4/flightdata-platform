@@ -74,6 +74,7 @@ der Parser wird mit selbst gebauten Beispielantworten getestet.
 | GET | `/health` | Lebenszeichen |
 | GET | `/states/latest` | Neueste Position je Flugzeug. Optional `lamin`, `lomin`, `lamax`, `lomax` (Bounding Box, alle vier oder keiner), `max_age_minutes`, `limit` |
 | GET | `/aircraft/{icao24}/track` | Verlauf eines Flugzeugs (chronologisch). Optional `since` (ISO 8601), `limit` |
+| GET | `/aircraft/{icao24}/latest_position` | Neueste Position eines Flugzeuges. 404, wenn das Flugzeug unbekannt ist |
 
 ## Konfiguration
 

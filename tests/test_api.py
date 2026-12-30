@@ -92,3 +92,29 @@ def test_track_accepts_naive_since_timestamp(client, session, make_record):
     response = client.get("/aircraft/3c6444/track", params={"since": "2000-01-01T00:00:00"})
 
     assert response.status_code == 200
+
+
+def test_latest_position_returns_aircraft(client, session, make_record):
+    now = datetime.now(UTC).replace(microsecond=0)
+    records = [
+        make_record(time_position=now - timedelta(minutes=m), latitude=100 * m) for m in (1, 0)
+    ]
+    for r in records:
+        print(r.icao24, r.time_position, r.latitude)
+    store_states(session, records)
+
+    response = client.get("/aircraft/3c6444/latest_position")
+    response_json = response.json()
+    print(response_json)
+    assert response.status_code == 200
+    assert response_json["icao24"] == "3c6444"
+    assert response_json["latitude"] == 0.0
+
+
+def test_latest_position_for_unknown_aircraft_is_404(client):
+    response = client.get("/aircraft/3c6444/latest_position")
+    response_json = response.json()
+
+    assert response.status_code == 404
+    assert response_json["detail"] == "No positions found for this aircraft"
+
